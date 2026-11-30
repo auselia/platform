@@ -34,7 +34,14 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    // The old dashboard is kept as a legacy platform: still reachable by direct link for
+    // existing accounts, but no longer linked from the site and kept out of search results.
+    // The lab now uses admin.auselia.com (github.com/auselia/irrigation).
+    const legacy = ["/dashboard/:path*", "/demo", "/login", "/signup", "/forgot-password/:path*", "/reset-password", "/accept-invite"];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      ...legacy.map((source) => ({ source, headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] })),
+    ];
   },
 };
 
