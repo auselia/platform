@@ -35,14 +35,8 @@ export default async function Home() {
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
-              href="/demo"
-              className="rounded-lg bg-amber px-5 py-2.5 text-sm font-semibold text-forest"
-            >
-              {t.ctaDemo}
-            </Link>
-            <Link
               href="/contact"
-              className="rounded-lg border border-border px-5 py-2.5 text-sm font-medium text-ink"
+              className="rounded-lg bg-amber px-5 py-2.5 text-sm font-semibold text-forest"
             >
               {t.ctaContact}
             </Link>

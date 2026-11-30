@@ -5,7 +5,7 @@ import LanguageSwitcher from "./language-switcher";
 import { STR, type Lang } from "@/lib/marketing/i18n";
 
 export default function MarketingHeader({
-  lang, showPartnerLink = true,
+  lang, showPartnerLink = false,
 }: {
   lang: Lang;
   // False on the login page itself, where linking to "Partner sign in" is circular.
